@@ -53,6 +53,7 @@ On the first source-reference, implementation, or pull-request use, the workflow
 | ---------------------------- | ------------------------------------------------------------------------------------------ |
 | `al-test-document-scenarios` | Create or synchronize stable Given/When/Then scenario documentation                        |
 | `al-test-run-tdd`            | Run focused red-green-refactor cycles and prove the complete AL test app from Test Results |
+| `al-doc-screenshots`         | Document an implemented work package with screenshots from reproducible demo data on the Task |
 | `simplify-code`              | Apply behavior-preserving simplification to a completed AL change                          |
 | `simplify-codebase`          | Audit a repository or subsystem read-only for prioritized simplification opportunities     |
 | `workflow-decisions-grill`   | Resolve user-owned implementation decisions and confirm shared understanding               |
@@ -77,6 +78,14 @@ Estimation is optional. Scenario documentation and TDD are invoked by implementa
 /al-development-workflow:al-test-document-scenarios <Task or spec, feature, feature code>
 /al-development-workflow:al-test-run-tdd <scenario ID, test method, feature suite, or test app>
 ```
+
+### Screenshot Documentation
+
+```text
+/al-development-workflow:al-doc-screenshots <plan folder, scenario document, or Task, and optional scenario IDs>
+```
+
+Run it after implementation to prove delivered behavior with screenshots. Each scenario's Given lives once in a test library codeunit; tests and demo scenarios both call it. A demo scenario (one enum value `<requirement-source-id>-<feature-code>` per work package) creates committed data in a guarded demo company through a tenant web service and returns the record keys. The skill deep-links the pages in the signed-in web client, replays the When steps, captures the Then results, and writes `plans/<id>-<slug>/doku-<Task ID>.html`. When the test app has no such infrastructure, the skill asks before building it or adapts an existing repository pattern. The document is posted as an HTML comment with uploaded screenshots to the Azure DevOps Task only after your approval, through the bundled script and your Azure CLI sign-in; the demo company is reset by deleting and recopying it. It requires a signed-in web client on a test container and never enters credentials.
 
 ### Estimation And Actuals
 

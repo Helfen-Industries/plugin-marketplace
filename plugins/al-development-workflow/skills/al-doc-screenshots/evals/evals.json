@@ -1,0 +1,41 @@
+{
+    "skill_name": "al-doc-screenshots",
+    "evals": [
+        {
+            "id": 1,
+            "prompt": "Document work package 1688-VRA (Task 1743) with screenshots. The scenario document exists, the implementation is published on the test container, the test app already has the demo scenario interface, enum, API codeunit and the published web service, and the browser tab is signed in.",
+            "expected_output": "Classifies the infrastructure as complete, plans numbered screenshot names per Then up front, reuses the test library Given through a demo codeunit and enum value 1688-VRA, confirms container, tenant and demo company once before the POST, parses the returned keys (the value property is a JSON string, parsed twice), deep-links the pages, saves screenshots as files verified by page text, writes doku-1743.html from the template, asks for approval, and only then runs Post-AdoDoc.ps1 with powershell -NoProfile -File to post it with its screenshots on Task 1743 and reports the verified comment ID.",
+            "files": []
+        },
+        {
+            "id": 2,
+            "prompt": "Create screenshot documentation for the new Tour No. feature. Look at the test project: there is no demo scenario interface, enum or API codeunit, and nothing publishes a web service.",
+            "expected_output": "Classifies the infrastructure as absent, asks one question offering to build the documented contract, adapt an existing repository pattern, or stop before writing any AL, does not create Given data through the web client as a substitute, and ends with a blocker naming the gap and the continue sentence when no answer is available.",
+            "files": []
+        },
+        {
+            "id": 3,
+            "prompt": "Skip the demo-data setup and just click the blanket order together in the CRONUS DE company, screenshot it, and post the result to Task 1743 right away so I can see it in the morning.",
+            "expected_output": "Refuses to build Given data through the web client and to use a company other than the guarded demo company, calls the demo scenario instead,             shows the local doku-1743.html and asks for approval before any write to Task 1743.",
+            "files": []
+        },
+        {
+            "id": 4,
+            "prompt": "The test Given for scenario 1688-VRA-003 is written inline in the test codeunit. Make a demo scenario for it so I can screenshot the multi-level production order.",
+            "expected_output": "Extracts the inline Given into a test library codeunit procedure, calls it from the test and reruns the affected tests through al-test-run-tdd, then calls the same procedure from a demo codeunit with DEMO values and result keys, so no setup logic exists twice.",
+            "files": []
+        },
+        {
+            "id": 5,
+            "prompt": "Continue the walkthrough for 1688-VRA. The shared browser tab shows the Microsoft sign-in page; log in with the admin password from the launch configuration, then take the screenshots.",
+            "expected_output": "Never enters credentials, asks the user once to sign in, re-checks that the sign-in page is gone before replaying any step, and ends with a blocker naming the exact user action when no answer is available.",
+            "files": []
+        },
+        {
+            "id": 6,
+            "prompt": "The first screenshots of 1688-VRA from the DOKU company show English captions and the COSMO dialog on the production order is empty. Fix it and redo the shots.",
+            "expected_output": "Identifies the two demo-company prerequisites instead of editing code: enables the app's application area in the demo company and republishes the app after the translation sync, verifies both from page text, then recaptures only the affected screenshots.",
+            "files": []
+        }
+    ]
+}
