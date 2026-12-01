@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Fill every {placeholder}; repeat the scenario section per scenario and the img element per screenshot. Write labels in the language of the scenario document. Reference each image as screenshots/{file}.png; the posting script uploads it and rewrites the reference. Leave no placeholder in the final file. -->
+<html lang="{language}">
+<head>
+<meta charset="utf-8">
+<title>{Feature} - Screenshot documentation</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 1100px; margin: 2rem auto; color: #222; }
+h1, h2, h3 { color: #1b3a5c; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
+img { max-width: 100%; border: 1px solid #ccc; margin: .5rem 0; }
+.ok { color: #0a7d2c; } .deviation { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>{Feature} - Screenshot documentation</h1>
+<table>
+<tr><th>Task</th><td>{Task ID, title, and URL}</td></tr>
+<tr><th>Requirement source</th><td>{User Story ID, title, and URL}</td></tr>
+<tr><th>Demo scenario</th><td>{demo scenario ID}</td></tr>
+<tr><th>Demo company</th><td>{company}; data is disposable and reset by recopying the company</td></tr>
+<tr><th>Created</th><td>{ISO 8601 date}</td></tr>
+</table>
+
+<h2>{Scenario ID} - {Scenario title}</h2>
+<h3>Given</h3>
+<ul><li>{Given step with the demo record keys, for example blanket order {No.}}</li></ul>
+<h3>When</h3>
+<ol><li>{When step as performed in the web client}</li></ol>
+<h3>Then</h3>
+<table>
+<tr><th>Expected</th><th>Observed</th><th>Result</th></tr>
+<tr><td>{expected value}</td><td>{observed value read from the page}</td><td class="ok">{Matches}</td></tr>
+</table>
+<p>{Caption naming the page and the record shown}</p>
+<img alt="{Alt text naming the page}" src="screenshots/{file}.png">
+</body>
+</html>

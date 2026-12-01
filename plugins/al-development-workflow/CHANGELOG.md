@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are documented here.
 
+## [0.12.0] - Unreleased
+
+### Added
+
+- `al-doc-screenshots` command: documents an implemented work package with screenshots on its Azure DevOps Task. Scenario Givens are created through the test-app demo-data infrastructure (scenario interface, enum value per work package, guarded API codeunit, tenant web service) that reuses the test library codeunits; the signed-in web client replays the When steps and captures the Then results into an HTML document that is posted as a comment with its screenshots to the Task only after approval. Missing infrastructure is asked about before it is built, or an existing repository pattern is adapted.
+
 ## [0.11.0] - Unreleased
 
 ### Removed
