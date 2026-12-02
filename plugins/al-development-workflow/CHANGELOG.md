@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are documented here.
 
+## [0.13.0] - Unreleased
+
+### Added
+
+- `workflow-code-explore` reads the source of COSMO CONSULT dependency apps from `cosmoconsult/bc-solution-<app-slug>` on GitHub with read-only tools when the workspace has no source. The reference `cosmo-source.md` covers deriving the repository from the app name, verifying the app id, the `src/<App Name>/App` layout, matching the dependency version by tag, and recording a retrieval gap when access fails.
+
 ## [0.12.0] - Unreleased
 
 ### Added
