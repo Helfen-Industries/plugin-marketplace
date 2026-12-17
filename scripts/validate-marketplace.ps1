@@ -45,6 +45,30 @@ Assert-Condition ($marketplace.name -match $skillNamePattern) 'Marketplace name 
 Assert-Condition (-not [string]::IsNullOrWhiteSpace($marketplace.owner.name)) 'Marketplace owner name is required.'
 Assert-Condition ($marketplace.plugins.Count -gt 0) 'Marketplace must contain at least one plugin.'
 
+# Claude Code marketplace: same plugins, names, versions, and descriptions as the Copilot marketplace.
+$claudeMarketplacePath = Join-Path $repositoryRoot '.claude-plugin/marketplace.json'
+Assert-Condition (Test-Path -LiteralPath $claudeMarketplacePath -PathType Leaf) "Claude Code marketplace manifest not found: $claudeMarketplacePath"
+$claudeMarketplace = Read-JsonFile $claudeMarketplacePath
+Assert-Condition ($claudeMarketplace.name -eq $marketplace.name) 'Marketplace name differs between Copilot and Claude Code manifests.'
+Assert-Condition ($claudeMarketplace.owner.name -eq $marketplace.owner.name) 'Marketplace owner differs between Copilot and Claude Code manifests.'
+Assert-Condition ($claudeMarketplace.metadata.version -eq $marketplace.metadata.version) 'Marketplace version differs between Copilot and Claude Code manifests.'
+Assert-Condition ($claudeMarketplace.metadata.description -eq $marketplace.metadata.description) 'Marketplace description differs between Copilot and Claude Code manifests.'
+Assert-Condition ($claudeMarketplace.plugins.Count -eq $marketplace.plugins.Count) 'Copilot and Claude Code marketplaces list a different number of plugins.'
+$claudeEntries = @{}
+foreach ($claudeEntry in $claudeMarketplace.plugins) {
+    Assert-Condition (-not $claudeEntries.ContainsKey($claudeEntry.name)) "Duplicate plugin name '$($claudeEntry.name)' in Claude Code marketplace."
+    $claudeEntries[$claudeEntry.name] = $claudeEntry
+}
+
+# A file that names a host-specific capability must also name its counterpart for the other host.
+$hostPairs = @(
+    @{ Token = 'mcp_[a-z0-9-]+_[a-z]'; Companion = 'Claude Code'; Hint = 'Copilot-style MCP tool name' },
+    @{ Token = 'Co-authored-by: Copilot'; Companion = 'Claude Code'; Hint = 'Copilot commit trailer' },
+    @{ Token = 'vjeko-al-objid_'; Companion = 'al_getnextobjectid'; Hint = 'VS Code object ID tool' },
+    @{ Token = 'testing\.runAll'; Companion = 'al_run_tests'; Hint = 'VS Code Testing command' },
+    @{ Token = 'GitHub Pull Requests extension'; Companion = 'gh pr create'; Hint = 'VS Code GitHub extension' }
+)
+
 $repositoryPrefix = [System.IO.Path]::GetFullPath($repositoryRoot).TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar
 $pluginNames = @{}
 $skillCount = 0
@@ -71,6 +95,34 @@ foreach ($entry in $marketplace.plugins) {
     Assert-Condition ($plugin.name -eq $entry.name) "Plugin name differs between marketplace and plugin manifest."
     Assert-Condition ($plugin.version -eq $entry.version) "Plugin version differs between marketplace and plugin manifest."
     Assert-Condition ($plugin.version -match $semanticVersionPattern) "Plugin '$($entry.name)' version is not semantic."
+    Assert-Condition ($plugin.description -eq $entry.description) "Plugin '$($entry.name)' description differs between marketplace and plugin manifest."
+
+    Assert-Condition ($claudeEntries.ContainsKey($entry.name)) "Plugin '$($entry.name)' is missing from the Claude Code marketplace."
+    $claudeEntry = $claudeEntries[$entry.name]
+    $expectedClaudeSource = './' + ($entry.source -replace '\\', '/' -replace '^\./', '')
+    Assert-Condition ($claudeEntry.source -eq $expectedClaudeSource) "Plugin '$($entry.name)' Claude Code source must be '$expectedClaudeSource'."
+    Assert-Condition ($claudeEntry.version -eq $entry.version) "Plugin '$($entry.name)' version differs between Copilot and Claude Code marketplaces."
+    Assert-Condition ($claudeEntry.description -eq $entry.description) "Plugin '$($entry.name)' description differs between Copilot and Claude Code marketplaces."
+
+    $claudeManifestPath = Join-Path $pluginRoot '.claude-plugin/plugin.json'
+    Assert-Condition (Test-Path -LiteralPath $claudeManifestPath -PathType Leaf) "Claude Code plugin manifest not found: $claudeManifestPath"
+    $claudePlugin = Read-JsonFile $claudeManifestPath
+    Assert-Condition ($claudePlugin.name -eq $entry.name) "Plugin '$($entry.name)' name differs in its Claude Code manifest."
+    Assert-Condition ($claudePlugin.version -eq $entry.version) "Plugin '$($entry.name)' version differs in its Claude Code manifest."
+    Assert-Condition ($claudePlugin.description -eq $entry.description) "Plugin '$($entry.name)' description differs in its Claude Code manifest."
+    Assert-Condition ($claudePlugin.license -eq 'MIT') "Plugin '$($entry.name)' Claude Code manifest must declare the MIT license."
+    Assert-Condition ($null -eq $claudePlugin.PSObject.Properties['$schema']) "Plugin '$($entry.name)' Claude Code manifest must not declare the Agent Plugins schema."
+
+    $hostSpecificFiles = Get-ChildItem -LiteralPath (Join-Path $pluginRoot 'skills') -Filter '*.md' -File -Recurse -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -notmatch '[\\/]evals[\\/]' }
+    foreach ($markdownFile in $hostSpecificFiles) {
+        $markdown = Get-Content -LiteralPath $markdownFile.FullName -Raw -Encoding UTF8
+        foreach ($pair in $hostPairs) {
+            if ($markdown -cmatch $pair.Token) {
+                Assert-Condition ($markdown -match [regex]::Escape($pair.Companion)) "$($pair.Hint) in '$($markdownFile.FullName)' needs its counterpart '$($pair.Companion)' in the same file."
+            }
+        }
+    }
     Assert-Condition ($plugin.license -eq 'MIT') "Plugin '$($entry.name)' must declare the MIT license."
 
     $skillsRoot = Join-Path $pluginRoot 'skills'

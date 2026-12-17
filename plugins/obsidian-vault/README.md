@@ -1,10 +1,12 @@
 # Obsidian Vault
 
-Agent workflows for a personal Obsidian knowledge vault with one folder per customer and per internal project: fact sheets, decisions (ADRs), concepts, processes, meeting notes, and tasks for the task board that GitHub Copilot can read and maintain.
+Agent workflows for a personal Obsidian knowledge vault with one folder per customer and per internal project: fact sheets, decisions (ADRs), concepts, processes, meeting notes, and tasks for the task board that GitHub Copilot and Claude Code can read and maintain.
 
 ## Get Started
 
-Register the marketplace and install the plugin:
+Register the marketplace and install the plugin.
+
+GitHub Copilot CLI:
 
 ```powershell
 copilot plugin marketplace add Helfen-Industries/plugin-marketplace
@@ -12,10 +14,18 @@ copilot plugin install obsidian-vault@helfen-agent-marketplace
 copilot plugin list
 ```
 
+Claude Code (inside a Claude Code session):
+
+```text
+/plugin marketplace add Helfen-Industries/plugin-marketplace
+/plugin install obsidian-vault@helfen-agent-marketplace
+```
+
 Prerequisites:
 
 - A vault at `C:\Dev\Knowledge`, or a path you name per request, containing `AGENTS.md` and `10-Kunden/`. The vault's `AGENTS.md` defines its structure.
 - Windows PowerShell 5.1 or PowerShell 7 and Git for the bundled scripts.
+- Claude Code reads `CLAUDE.md`, not `AGENTS.md`. The skills read `AGENTS.md` themselves; for free-form Claude Code sessions in the vault, add a vault-root `CLAUDE.md` that contains only the line `@AGENTS.md`.
 - Optional: Azure DevOps tools (`ado-remote-mcp`) to read work items and projects; alternatively the vault's `99-System/Skripte/Import-DevOpsAufgabe.ps1` with `az login`.
 - Optional: the generated Outlook calendar `99-System/Kalender/outlook/outlook.ics` for upcoming appointments.
 - Optional: the vault's `99-System/Skripte/Export-Termin.ps1` and the Power Automate flow `Vault-Terminexport` (setup in the vault's `99-System/Skripte/README.md`) to create Outlook appointments.

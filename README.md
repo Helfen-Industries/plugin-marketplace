@@ -1,10 +1,19 @@
 # Helfen Agent Marketplace
 
-Private Agent Plugins 1.0 marketplace for GitHub Copilot in VS Code and GitHub Copilot CLI.
+Private agent plugin marketplace for GitHub Copilot (VS Code and Copilot CLI) and Claude Code. Both hosts read the same `skills/` folders; each has its own manifests:
+
+| Host | Marketplace | Plugin manifest |
+|---|---|---|
+| GitHub Copilot | `.github/plugin/marketplace.json` | `plugins/<plugin>/plugin.json` (Agent Plugins 1.0) |
+| Claude Code | `.claude-plugin/marketplace.json` | `plugins/<plugin>/.claude-plugin/plugin.json` |
+
+Keep names, versions, and descriptions identical in all four places; the validator enforces names and versions.
 
 ## Install
 
-Authenticate Git for the private repository, then register the marketplace and install either plugin:
+Authenticate Git for the private repository, then register the marketplace and install the plugins.
+
+### GitHub Copilot CLI
 
 ```powershell
 copilot plugin marketplace add Helfen-Industries/plugin-marketplace
@@ -18,6 +27,21 @@ List the installed plugin:
 ```powershell
 copilot plugin list
 ```
+
+### Claude Code
+
+Run inside a Claude Code session:
+
+```text
+/plugin marketplace add Helfen-Industries/plugin-marketplace
+/plugin install al-development-workflow@helfen-agent-marketplace
+/plugin install agent-development@helfen-agent-marketplace
+/plugin install obsidian-vault@helfen-agent-marketplace
+```
+
+Claude Code clones the private repository with your Git credentials. Background auto-updates need `GITHUB_TOKEN` (or `GH_TOKEN`) in the environment. Skills are invoked the same way in both hosts, for example `/al-development-workflow:workflow-work-package-begin`.
+
+For local development, register the working copy instead: `/plugin marketplace add "C:\Dev\AI Projects\plugin-marketplace"`.
 
 ## AL Development
 
@@ -83,13 +107,13 @@ Run the repository checks before publishing:
 powershell -NoProfile -File ./scripts/validate-marketplace.ps1
 ```
 
-The checks validate manifests, versions, source paths, skill metadata, internal links, eval coverage, and common secret patterns.
+The checks validate the Copilot and Claude Code manifests and their consistency, versions, source paths, skill metadata, host-specific wording in skills, internal links, eval coverage, and common secret patterns. With Claude Code installed, also run `claude plugin validate .`; CI runs both.
 
 ## Release
 
-1. Update the changed plugin's version in its `plugin.json` and `.github/plugin/marketplace.json` entry.
+1. Update the changed plugin's version in its `plugin.json`, its `.claude-plugin/plugin.json`, and its entries in `.github/plugin/marketplace.json` and `.claude-plugin/marketplace.json`.
 2. Update the changed plugin's `CHANGELOG.md`.
-3. Run the validator and complete a local Copilot CLI installation smoke test.
+3. Run the validator and complete a local installation smoke test in Copilot CLI and Claude Code.
 4. Create a matching Git tag and GitHub Release.
 
 ## Security

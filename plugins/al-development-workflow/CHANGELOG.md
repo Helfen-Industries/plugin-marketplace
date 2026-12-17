@@ -2,6 +2,20 @@
 
 All notable changes to this plugin are documented here.
 
+## [0.14.0] - Unreleased
+
+### Added
+
+- Claude Code support: `.claude-plugin/plugin.json` manifest and Claude Code installation instructions.
+
+### Changed
+
+- `mcp-al-symbols` and `workflow-azure-devops-work-item-get` match MCP tools by operation name and name the Copilot and Claude Code prefixes.
+- `workflow-spec-implement` reserves object IDs with AL Object ID Ninja when available and otherwise with the AL MCP server's `al_getnextobjectid`.
+- `al-test-run-tdd` runs tests through the VS Code Testing panel or, in hosts without it, through the AL MCP server's `al_run_tests`, with the same red-green evidence rules.
+- `workflow-github-pull-request-create` falls back to a GitHub MCP server or the authenticated GitHub CLI (`gh pr create`) when the VS Code GitHub Pull Requests extension is unavailable.
+- `.github/copilot/work-package-context.json` and the calibration settings under `~/.copilot/al-development-workflow/` are documented as shared by all agent hosts.
+
 ## [0.13.0] - Unreleased
 
 ### Added

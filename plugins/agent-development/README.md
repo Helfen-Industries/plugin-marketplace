@@ -1,15 +1,24 @@
 # Agent Development
 
-Reusable workflows and writing guidance for creating reliable GitHub Copilot agent skills and other agent-facing instructions.
+Reusable workflows and writing guidance for creating reliable agent skills for GitHub Copilot and Claude Code and other agent-facing instructions.
 
 ## Get Started
 
-Register the marketplace and install the plugin:
+Register the marketplace and install the plugin.
+
+GitHub Copilot CLI:
 
 ```powershell
 copilot plugin marketplace add Helfen-Industries/plugin-marketplace
 copilot plugin install agent-development@helfen-agent-marketplace
 copilot plugin list
+```
+
+Claude Code (inside a Claude Code session):
+
+```text
+/plugin marketplace add Helfen-Industries/plugin-marketplace
+/plugin install agent-development@helfen-agent-marketplace
 ```
 
 Create or substantially revise a skill:

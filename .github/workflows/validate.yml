@@ -19,3 +19,14 @@ jobs:
       - name: Validate marketplace
         shell: pwsh
         run: ./scripts/validate-marketplace.ps1
+
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.352
+
+      - name: Validate Claude Code marketplace
+        run: |
+          set -euo pipefail
+          claude plugin validate .
+          for plugin in plugins/*/; do
+            claude plugin validate "$plugin"
+          done

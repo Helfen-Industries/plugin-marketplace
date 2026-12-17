@@ -4,15 +4,15 @@
         "name": "DerHelfen"
     },
     "metadata": {
-        "description": "Private GitHub Copilot plugins maintained by DerHelfen",
-        "version": "0.9.0"
+        "description": "Private agent plugins for GitHub Copilot and Claude Code maintained by DerHelfen",
+        "version": "0.10.0"
     },
     "plugins": [
         {
             "name": "al-development-workflow",
             "source": "plugins/al-development-workflow",
-            "description": "Structured Business Central AL development workflows for GitHub Copilot",
-            "version": "0.13.0",
+            "description": "Structured Business Central AL development workflows for GitHub Copilot and Claude Code",
+            "version": "0.14.0",
             "author": {
                 "name": "DerHelfen",
                 "url": "https://github.com/DerHelfen"
@@ -23,6 +23,7 @@
                 "al",
                 "business-central",
                 "github-copilot",
+                "claude-code",
                 "work-items"
             ],
             "category": "development"
@@ -31,7 +32,7 @@
             "name": "agent-development",
             "source": "plugins/agent-development",
             "description": "Reusable workflows for creating and improving agent skills and instructions",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "author": {
                 "name": "DerHelfen",
                 "url": "https://github.com/DerHelfen"
@@ -42,7 +43,8 @@
                 "agents",
                 "skills",
                 "instructions",
-                "github-copilot"
+                "github-copilot",
+                "claude-code"
             ],
             "category": "development"
         },
@@ -50,7 +52,7 @@
             "name": "obsidian-vault",
             "source": "plugins/obsidian-vault",
             "description": "Workflows for a personal Obsidian knowledge vault with customer and project fact sheets, Teilprojekte, decisions, concepts, processes, meeting notes, and tasks",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "author": {
                 "name": "DerHelfen",
                 "url": "https://github.com/DerHelfen"
@@ -62,7 +64,8 @@
                 "knowledge-base",
                 "business-central",
                 "adr",
-                "github-copilot"
+                "github-copilot",
+                "claude-code"
             ],
             "category": "productivity"
         }
