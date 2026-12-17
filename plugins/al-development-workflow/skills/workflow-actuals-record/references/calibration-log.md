@@ -4,7 +4,7 @@ The calibration log is a JSON Lines file shared across repositories. [Record Del
 
 ## Location
 
-The user-level settings file `~/.copilot/al-development-workflow/settings.json` (`%USERPROFILE%\.copilot\al-development-workflow\settings.json` on Windows) names the log with an absolute path:
+The user-level settings file `~/.copilot/al-development-workflow/settings.json` (`%USERPROFILE%\.copilot\al-development-workflow\settings.json` on Windows) names the log with an absolute path. GitHub Copilot and Claude Code share this settings file and log so that all recorded actuals calibrate one model; never create a host-specific copy under another folder such as `~/.claude`:
 
 ```json
 {

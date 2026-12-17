@@ -16,7 +16,7 @@ Read [Work Package Context](../workflow-work-package-context-setup/references/wo
 
 Use the `ado-remote-mcp` server contributed by the separately installed `cosmo-bc-dev` plugin. The server may be installed and enabled without an active connection.
 
-Before retrieval, discover or resolve the Azure DevOps Work Item Tracking read tool from `ado-remote-mcp`, such as `ado-remote-mcp/wit_work_item`. Tool discovery or the first tool call starts the remote connection when needed; do not run a shell command or invent a separate server-start operation. Done when the WIT read tool is available for invocation or a concrete discovery, connection, or authentication failure has been returned.
+Before retrieval, discover or resolve the Azure DevOps Work Item Tracking read tool from `ado-remote-mcp`, such as `wit_work_item` (`ado-remote-mcp/wit_work_item` in GitHub Copilot, `mcp__plugin_cosmo-bc-dev_ado-remote-mcp__wit_work_item` in Claude Code); match the operation name, not the host prefix. Tool discovery or the first tool call starts the remote connection when needed; do not run a shell command or invent a separate server-start operation. Done when the WIT read tool is available for invocation or a concrete discovery, connection, or authentication failure has been returned.
 
 ## Procedure
 

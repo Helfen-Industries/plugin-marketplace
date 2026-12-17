@@ -4,12 +4,21 @@ Structured Business Central AL delivery from requirement intake through specific
 
 ## Get Started
 
-Register the marketplace and install the plugin:
+Register the marketplace and install the plugin.
+
+GitHub Copilot CLI:
 
 ```powershell
 copilot plugin marketplace add Helfen-Industries/plugin-marketplace
 copilot plugin install al-development-workflow@helfen-agent-marketplace
 copilot plugin list
+```
+
+Claude Code (inside a Claude Code session):
+
+```text
+/plugin marketplace add Helfen-Industries/plugin-marketplace
+/plugin install al-development-workflow@helfen-agent-marketplace
 ```
 
 Start with a direct requirement, Azure DevOps work item, or GitHub issue:

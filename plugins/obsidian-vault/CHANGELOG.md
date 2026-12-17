@@ -2,6 +2,16 @@
 
 All notable changes to this plugin are documented here.
 
+## [0.4.0] - Unreleased
+
+### Added
+
+- Claude Code support: `.claude-plugin/plugin.json` manifest, Claude Code installation instructions, and the recommended vault-root `CLAUDE.md` that imports `AGENTS.md`.
+
+### Changed
+
+- `vault-note-write` uses the co-author trailer of the agent that runs the workflow and explains how to resolve `<skills>` to an absolute path.
+
 ## [0.3.0] - Unreleased
 
 ### Added

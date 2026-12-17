@@ -1,6 +1,6 @@
 # Work Package Context
 
-Repository-specific source defaults live in `.github/copilot/work-package-context.json`.
+Repository-specific source defaults live in `.github/copilot/work-package-context.json`. This path is shared by every agent host, including GitHub Copilot and Claude Code; never create a host-specific copy elsewhere.
 
 This is repository-local configuration. When Git ignore configuration is available, the setup workflow ensures the repository root `.gitignore` ignores both the context file and generated planning artifacts with the root-anchored rules `/.github/copilot/work-package-context.json` and `/plans/`. It preserves existing content and does not add a redundant rule when either path is already ignored.
 

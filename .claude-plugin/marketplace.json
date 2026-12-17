@@ -1,0 +1,77 @@
+{
+    "name": "helfen-agent-marketplace",
+    "owner": {
+        "name": "DerHelfen",
+        "url": "https://github.com/DerHelfen"
+    },
+    "metadata": {
+        "description": "Private agent plugins for GitHub Copilot and Claude Code maintained by DerHelfen",
+        "version": "0.10.0"
+    },
+    "plugins": [
+        {
+            "name": "al-development-workflow",
+            "source": "./plugins/al-development-workflow",
+            "description": "Structured Business Central AL development workflows for GitHub Copilot and Claude Code",
+            "version": "0.14.0",
+            "author": {
+                "name": "DerHelfen",
+                "url": "https://github.com/DerHelfen"
+            },
+            "homepage": "https://github.com/Helfen-Industries/plugin-marketplace",
+            "repository": "https://github.com/Helfen-Industries/plugin-marketplace",
+            "license": "MIT",
+            "keywords": [
+                "al",
+                "business-central",
+                "github-copilot",
+                "claude-code",
+                "work-items"
+            ],
+            "category": "development"
+        },
+        {
+            "name": "agent-development",
+            "source": "./plugins/agent-development",
+            "description": "Reusable workflows for creating and improving agent skills and instructions",
+            "version": "0.2.0",
+            "author": {
+                "name": "DerHelfen",
+                "url": "https://github.com/DerHelfen"
+            },
+            "homepage": "https://github.com/Helfen-Industries/plugin-marketplace",
+            "repository": "https://github.com/Helfen-Industries/plugin-marketplace",
+            "license": "MIT",
+            "keywords": [
+                "agents",
+                "skills",
+                "instructions",
+                "github-copilot",
+                "claude-code"
+            ],
+            "category": "development"
+        },
+        {
+            "name": "obsidian-vault",
+            "source": "./plugins/obsidian-vault",
+            "description": "Workflows for a personal Obsidian knowledge vault with customer and project fact sheets, Teilprojekte, decisions, concepts, processes, meeting notes, and tasks",
+            "version": "0.4.0",
+            "author": {
+                "name": "DerHelfen",
+                "url": "https://github.com/DerHelfen"
+            },
+            "homepage": "https://github.com/Helfen-Industries/plugin-marketplace",
+            "repository": "https://github.com/Helfen-Industries/plugin-marketplace",
+            "license": "MIT",
+            "keywords": [
+                "obsidian",
+                "knowledge-base",
+                "business-central",
+                "adr",
+                "github-copilot",
+                "claude-code"
+            ],
+            "category": "productivity"
+        }
+    ]
+}

@@ -1,8 +1,8 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "al-development-workflow",
-    "version": "0.13.0",
-    "description": "Structured Business Central AL development workflows for GitHub Copilot",
+    "version": "0.14.0",
+    "description": "Structured Business Central AL development workflows for GitHub Copilot and Claude Code",
     "author": {
         "name": "DerHelfen",
         "url": "https://github.com/DerHelfen"
@@ -14,6 +14,7 @@
         "al",
         "business-central",
         "github-copilot",
+        "claude-code",
         "work-items"
     ]
 }
